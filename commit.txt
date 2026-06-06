@@ -1,7 +1,0 @@
-﻿Commit: bc43437
-Author: ElonCoding
-Date: Sat Jun 6 00:23:23 2026 +0530
-
-Message:
-feat: initialize full-stack Truestamp 2.0 application with authentication, authority management, and verification workflows
-
