@@ -1,4 +1,5 @@
-import { ExternalLink, Zap, Shield, Clock, Layers } from 'lucide-react';
+import Link from 'next/link';
+import { ExternalLink, Zap, Shield, Clock, Layers, ArrowRight } from 'lucide-react';
 
 const pillars = [
   { icon: Zap, label: 'Low Gas Fees', sub: '~$0.001/tx' },
@@ -11,17 +12,14 @@ export default function TrustBanner() {
   return (
     <section className="py-16 px-4 sm:px-6 max-w-7xl mx-auto">
       <div className="glass-card border border-brand-500/20 rounded-3xl p-8 sm:p-12 relative overflow-hidden">
-        {/* Background glow */}
         <div className="absolute inset-0 bg-gradient-radial from-brand-500/10 via-transparent to-transparent" />
         <div className="absolute -top-20 -right-20 w-64 h-64 rounded-full bg-brand-500/10 blur-3xl" />
         <div className="absolute -bottom-20 -left-20 w-64 h-64 rounded-full bg-purple-500/10 blur-3xl" />
 
         <div className="relative z-10">
-          {/* Polygon badge */}
-          <div className="flex flex-col sm:flex-row items-center justify-between gap-8">
-            <div className="text-center sm:text-left">
+          <div className="flex flex-col lg:flex-row items-start justify-between gap-8">
+            <div className="max-w-2xl">
               <div className="inline-flex items-center gap-3 mb-4">
-                {/* Polygon logo mock */}
                 <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-[#7B3FE4] to-[#5A2BAF] flex items-center justify-center shadow-[0_0_20px_rgba(123,63,228,0.5)]">
                   <span className="text-white font-black text-xs">POL</span>
                 </div>
@@ -30,21 +28,27 @@ export default function TrustBanner() {
                   <h3 className="text-2xl font-extrabold text-white">Polygon Network</h3>
                 </div>
               </div>
-              <p className="text-white/50 text-sm max-w-md">
-                TrueStamp anchors all Merkle roots and authority roles on Polygon PoS — EVM-compatible, battle-tested, and processing 65,000+ TPS.
+              <p className="text-white/55 text-sm sm:text-base max-w-xl leading-relaxed">
+                TrueStamp anchors authority roles and Merkle roots on Polygon PoS so every record is easy to audit and difficult to forge.
               </p>
-              <a
-                href="https://polygon.technology"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 mt-4 text-sm text-brand-400 hover:text-brand-300 font-semibold transition-colors"
-              >
-                Learn about Polygon <ExternalLink size={12} />
-              </a>
+
+              <div className="flex flex-wrap gap-3 mt-6">
+                <Link href="/login" className="btn-primary inline-flex items-center gap-2">
+                  Get Started
+                  <ArrowRight size={15} />
+                </Link>
+                <a
+                  href="https://polygon.technology"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 text-sm text-brand-400 hover:text-brand-300 font-semibold transition-colors"
+                >
+                  Learn about Polygon <ExternalLink size={12} />
+                </a>
+              </div>
             </div>
 
-            {/* Pillars */}
-            <div className="grid grid-cols-2 gap-3 flex-shrink-0">
+            <div className="grid grid-cols-2 gap-3 flex-shrink-0 w-full max-w-md">
               {pillars.map(({ icon: Icon, label, sub }) => (
                 <div key={label} className="flex items-center gap-3 bg-white/5 border border-white/10 rounded-xl px-4 py-3">
                   <Icon size={18} className="text-brand-400 flex-shrink-0" />
@@ -57,7 +61,6 @@ export default function TrustBanner() {
             </div>
           </div>
 
-          {/* Chain logos row */}
           <div className="border-t border-white/10 mt-8 pt-8 flex flex-wrap items-center gap-4 justify-center sm:justify-start">
             <span className="text-xs text-white/30 uppercase tracking-widest">Also integrated with</span>
             {['Hardhat', 'IPFS', 'Lighthouse', 'Firebase', 'RainbowKit', 'wagmi'].map((tech) => (
